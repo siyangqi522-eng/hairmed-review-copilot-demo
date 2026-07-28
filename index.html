@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="毛发医学内容智审台个人概念验证 Demo" />
+    <link rel="icon" href="data:," />
+    <title>毛发医学内容智审台 2.0</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <strong>HairMed</strong>
+            <span>医学内容智审台</span>
+          </div>
+        </div>
+
+        <nav class="side-nav">
+          <button class="nav-item is-active" data-view="workspace">
+            <span class="nav-symbol" aria-hidden="true">▤</span><span>内容工作台</span>
+          </button>
+          <button class="nav-item" data-view="queue">
+            <span class="nav-symbol" aria-hidden="true">◫</span><span>医学审核队列</span>
+            <span class="nav-count" id="queueCount">0</span>
+          </button>
+          <button class="nav-item" data-view="history">
+            <span class="nav-symbol" aria-hidden="true">◷</span><span>审核记录</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-context">
+          <div class="context-label">演示范围</div>
+          <dl>
+            <div><dt>市场</dt><dd>中国大陆</dd></div>
+            <div><dt>主题</dt><dd>植发技术宣传</dd></div>
+            <div><dt>模式</dt><dd><span class="status-dot"></span>离线演示</dd></div>
+          </dl>
+        </div>
+
+        <div class="sidebar-footer">
+          <span>个人概念验证</span>
+          <span>非雍禾官方系统</span>
+        </div>
+      </aside>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <div class="mobile-brand">HairMed 智审台</div>
+          <div class="breadcrumb" id="breadcrumb">内容工作台 / 新建审核</div>
+          <div class="topbar-actions">
+            <div class="role-switch" aria-label="演示角色">
+              <button data-role="marketing" class="is-active">营销人员</button>
+              <button data-role="medical">医学审核</button>
+            </div>
+            <button class="quiet-button" id="resetDemo" title="恢复为初始演示数据">重置演示</button>
+            <div class="avatar" id="avatar" title="当前演示身份">林</div>
+          </div>
+        </header>
+
+        <section id="workspaceView" class="view is-active" aria-labelledby="workspaceTitle">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">CONTENT REVIEW · DEMO-2026-071</div>
+              <h1 id="workspaceTitle">植发技术社媒文案</h1>
+              <div class="heading-meta">
+                <span class="state-pill state-draft" id="contentStatus">草稿</span>
+                <span id="versionLabel">V1</span>
+                <span>小红书</span>
+                <span>提交人：林悦</span>
+              </div>
+            </div>
+            <div class="heading-actions marketing-only">
+              <button class="secondary-button" id="saveDraft">保存草稿</button>
+              <button class="primary-button" id="scanButton">开始 AI 预审</button>
+            </div>
+            <div class="heading-actions medical-only is-hidden">
+              <button class="secondary-button" id="returnButtonTop">退回修改</button>
+              <button class="primary-button approve-button" id="approveButtonTop" disabled>批准发布</button>
+            </div>
+          </div>
+
+          <div class="metric-strip" aria-label="演示指标">
+            <div class="metric-item">
+              <span>待医学审核</span><strong id="metricQueue">0</strong><small>Demo 数据</small>
+            </div>
+            <div class="metric-item">
+              <span>主动审核时长</span><strong>5.2<em> 分钟</em></strong><small>目标假设</small>
+            </div>
+            <div class="metric-item">
+              <span>AI 意见接受率</span><strong id="acceptMetric">78<em>%</em></strong><small>Demo 数据</small>
+            </div>
+            <div class="metric-visual">
+              <div class="metric-visual-label"><span>近 6 篇审核时长</span><b>分钟</b></div>
+              <div class="mini-bars" aria-label="近六篇审核时长依次为 12、9、8、7、6、5 分钟">
+                <i style="--bar: 92%"></i><i style="--bar: 72%"></i><i style="--bar: 63%"></i>
+                <i style="--bar: 55%"></i><i style="--bar: 46%"></i><i class="current" style="--bar: 38%"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="editor-pane" aria-label="内容编辑区">
+              <div class="pane-header">
+                <div class="tab-row">
+                  <button class="pane-tab is-active" data-editor-tab="content">当前内容</button>
+                  <button class="pane-tab" data-editor-tab="diff">版本对比 <span id="diffBadge">0</span></button>
+                </div>
+                <div class="word-count"><span id="charCount">0</span> / 2,000 字</div>
+              </div>
+
+              <div id="contentTab" class="editor-tab-panel is-active">
+                <div class="field-row">
+                  <label>
+                    <span>内容类型</span>
+                    <select id="contentType"><option>社交媒体文案</option><option>科普文章</option></select>
+                  </label>
+                  <label>
+                    <span>发布渠道</span>
+                    <select id="channel"><option>小红书</option><option>抖音文案</option><option>公众号</option><option>私域朋友圈</option></select>
+                  </label>
+                  <label>
+                    <span>内容主题</span>
+                    <select id="topic"><option>植发技术宣传</option></select>
+                  </label>
+                </div>
+                <label class="title-field">
+                  <span>标题</span>
+                  <input id="contentTitle" value="微针植发，让浓密一步到位" />
+                </label>
+                <div class="editor-wrap">
+                  <textarea id="contentBody" spellcheck="false" aria-label="待审核正文"></textarea>
+                  <div id="readonlyBody" class="readonly-body is-hidden" aria-label="医学审核只读正文"></div>
+                </div>
+                <div class="editor-note">
+                  <span class="lock-mark" aria-hidden="true">◆</span>
+                  <span id="editorNote">仅使用合成示例，请勿输入患者病历、照片或联系方式。</span>
+                </div>
+              </div>
+
+              <div id="diffTab" class="editor-tab-panel">
+                <div class="diff-heading"><span>原始版本 · V1</span><span>当前版本 · <b id="diffVersion">V1</b></span></div>
+                <div class="diff-columns">
+                  <div class="diff-block diff-old" id="diffOld"></div>
+                  <div class="diff-block diff-new" id="diffNew"></div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="review-pane" aria-label="AI 预审结果">
+              <div class="review-summary" id="reviewSummary">
+                <div>
+                  <span class="summary-kicker">AI 预审</span>
+                  <h2>等待发起预审</h2>
+                  <p>结果将按医学主张拆分，并关联法规与 Demo 医学资料。</p>
+                </div>
+                <div class="summary-score is-empty" id="summaryScore"><strong>—</strong><span>需优先处理</span></div>
+              </div>
+
+              <div class="review-toolbar">
+                <div class="filter-tabs" id="riskFilters">
+                  <button class="is-active" data-filter="all">全部 <span id="allCount">0</span></button>
+                  <button data-filter="high">高 <span id="highCount">0</span></button>
+                  <button data-filter="medium">中 <span id="mediumCount">0</span></button>
+                  <button data-filter="low">低 <span id="lowCount">0</span></button>
+                </div>
+                <button class="text-button is-hidden" id="applyAll">生成科普版</button>
+              </div>
+
+              <div id="issueList" class="issue-list">
+                <div class="empty-state">
+                  <div class="empty-glyph" aria-hidden="true">◎</div>
+                  <strong>尚无预审结果</strong>
+                  <span>当前为内置离线演示模式</span>
+                </div>
+              </div>
+
+              <div class="medical-decision-panel is-hidden" id="medicalDecisionPanel">
+                <label for="overallNote">总体审核意见</label>
+                <textarea id="overallNote" placeholder="可选：补充医学审核意见"></textarea>
+                <div class="decision-actions">
+                  <button class="secondary-button" id="returnButton">退回修改</button>
+                  <button class="primary-button approve-button" id="approveButton" disabled>批准发布</button>
+                </div>
+                <p id="approvalHint">请先处理全部高风险问题</p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="sticky-actions marketing-only">
+            <div>
+              <strong id="actionState">草稿未预审</strong>
+              <span id="actionHint">完成 AI 预审后可提交医学审核</span>
+            </div>
+            <div>
+              <button class="secondary-button" id="rescanButton" disabled>重新预审</button>
+              <button class="primary-button" id="submitButton" disabled>提交医学审核</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="queueView" class="view" aria-labelledby="queueTitle">
+          <div class="page-heading compact-heading">
+            <div><div class="eyebrow">MEDICAL REVIEW</div><h1 id="queueTitle">医学审核队列</h1></div>
+            <div class="queue-summary"><strong id="queueHeadline">0</strong><span>项待处理</span></div>
+          </div>
+          <div class="queue-controls">
+            <div class="filter-tabs"><button class="is-active">全部</button><button>高风险优先</button><button>今日提交</button></div>
+            <label class="search-field"><span aria-hidden="true">⌕</span><input placeholder="搜索标题或提交人" /></label>
+          </div>
+          <div class="queue-table-wrap">
+            <table class="queue-table">
+              <thead><tr><th>内容</th><th>提交人</th><th>风险</th><th>版本</th><th>等待时间</th><th>状态</th><th></th></tr></thead>
+              <tbody id="queueTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="historyView" class="view" aria-labelledby="historyTitle">
+          <div class="page-heading compact-heading">
+            <div><div class="eyebrow">AUDIT TRAIL</div><h1 id="historyTitle">审核记录</h1></div>
+            <div class="audit-meta"><span>规则版本 RULE-CN-2026.07</span><span>知识库 KB-DEMO-1.3</span></div>
+          </div>
+          <div class="history-layout">
+            <section class="audit-list" id="auditList"></section>
+            <aside class="audit-detail">
+              <div class="audit-stamp" id="auditStamp">待审核</div>
+              <h2 id="auditTitle">微针植发，让浓密一步到位</h2>
+              <dl>
+                <div><dt>内容编号</dt><dd>DEMO-2026-071</dd></div>
+                <div><dt>提交版本</dt><dd id="auditVersion">V1</dd></div>
+                <div><dt>模型版本</dt><dd>HairMed Review Mock 1.0</dd></div>
+                <div><dt>规则版本</dt><dd>RULE-CN-2026.07</dd></div>
+                <div><dt>知识库</dt><dd>KB-DEMO-1.3</dd></div>
+                <div><dt>最终责任人</dt><dd id="auditReviewer">尚未终审</dd></div>
+              </dl>
+              <div class="audit-disclaimer">AI 结果仅用于预审辅助，不构成医学或监管结论。</div>
+            </aside>
+          </div>
+        </section>
+
+        <nav class="mobile-nav" aria-label="移动端导航">
+          <button class="is-active" data-view="workspace"><span>▤</span>工作台</button>
+          <button data-view="queue"><span>◫</span>队列</button>
+          <button data-view="history"><span>◷</span>记录</button>
+        </nav>
+      </main>
+    </div>
+
+    <div class="scan-overlay is-hidden" id="scanOverlay" role="status" aria-live="polite">
+      <div class="scan-dialog">
+        <div class="scan-spinner"><span></span></div>
+        <span class="summary-kicker">离线 AI 预审</span>
+        <h2 id="scanStage">识别内容属性</h2>
+        <div class="scan-track"><i id="scanProgress"></i></div>
+        <ul id="scanSteps">
+          <li class="is-active">内容识别</li><li>规则检查</li><li>医学依据检索</li><li>结果整理</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="evidence-drawer is-hidden" id="evidenceDrawer" aria-hidden="true">
+      <button class="drawer-backdrop" id="drawerBackdrop" aria-label="关闭依据详情"></button>
+      <aside>
+        <div class="drawer-header"><div><span class="summary-kicker">受控知识库</span><h2 id="drawerTitle">依据详情</h2></div><button id="closeDrawer" aria-label="关闭">×</button></div>
+        <div class="source-status"><span class="status-dot"></span><b>来源已校验</b><span id="drawerRelation">证明规则风险</span></div>
+        <dl id="drawerMeta"></dl>
+        <blockquote id="drawerExcerpt"></blockquote>
+        <a id="drawerLink" href="#" target="_blank" rel="noreferrer">查看官方来源</a>
+        <div class="drawer-note">正式部署时应接入经医学、法务批准的内部资料版本。本页医学资料为 Demo 合成数据。</div>
+      </aside>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
